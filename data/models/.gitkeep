@@ -1,0 +1,8 @@
+# Ce dossier contient les modèles YOLOv8 pré-entraînés
+# Les modèles seront téléchargés automatiquement lors de la première exécution :
+# - yolov8n.pt (nano - le plus rapide)
+# - yolov8s.pt (small - équilibre vitesse/précision)
+# - yolov8m.pt (medium - plus de précision)
+# 
+# Pour télécharger les modèles manuellement :
+# python -c "from ultralytics import YOLO; YOLO('yolov8n.pt'); YOLO('yolov8s.pt')"

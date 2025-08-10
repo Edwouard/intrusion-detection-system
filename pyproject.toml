@@ -1,0 +1,61 @@
+# pyproject.toml - Configuration MINIMALE pour Phase 1
+[project]
+name = "detection-intrusion-phase1"
+version = "0.1.0"
+description = "Phase 1: Validation YOLOv8 et benchmarking"
+requires-python = ">=3.9,<3.12"
+
+# DÉPENDANCES STRICTEMENT NÉCESSAIRES POUR LA PHASE 1
+dependencies = [
+    # Computer Vision core - Juste l'essentiel
+    "ultralytics>=8.0.200",     # YOLOv8 avec tout inclus
+    "opencv-python>=4.8.1.78",  # Traitement vidéo
+    "pillow>=10.1.0",           # Manipulation d'images
+    
+    # Data science basique pour les tests
+    "numpy>=1.24.3,<2.0.0",    # Calculs numériques
+    "matplotlib>=3.7.0",       # Visualisation simple
+    
+    # Monitoring performance pour benchmarking
+    "psutil>=5.9.6",           # Monitoring CPU/RAM
+    
+    # Utilitaires système
+    "python-dotenv>=1.0.0",    # Variables d'environnement simples
+]
+
+# Dépendances optionnelles
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.3",          # Tests basiques
+    "pytest-cov>=4.1.0",      # Couverture de tests
+    "jupyter>=1.0.0",         # Notebooks pour expérimentation
+]
+
+# Installation GPU avec CUDA (recommandé pour production)
+gpu = [
+    "--index-url https://download.pytorch.org/whl/cu118",
+    "torch>=2.0.0",           # PyTorch avec support CUDA 11.8
+    "torchvision>=0.15.0",    # Vision utilitaires PyTorch
+    "torchaudio>=2.0.0",      # Audio utilitaires PyTorch (optionnel)
+]
+
+# Installation CPU uniquement (pour développement/tests)
+cpu = [
+    "--index-url https://download.pytorch.org/whl/cpu", 
+    "torch>=2.0.0",           # PyTorch CPU seulement
+    "torchvision>=0.15.0",    # Vision utilitaires PyTorch
+]
+
+# Configuration setuptools pour éviter la détection automatique des packages
+[tool.setuptools]
+# On ne veut PAS que data/, results/, notebooks/ soient traités comme des packages Python
+packages = []  # Pas de packages Python dans ce projet pour l'instant
+
+[tool.setuptools.package-dir]
+# Spécifier explicitement qu'il n'y a pas de packages à installer
+"" = "."
+
+# Build system - OBLIGATOIRE pour uv pip install -e
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
